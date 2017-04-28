@@ -1,0 +1,3 @@
+**How do transactions work internally in Hive?**
+
+Hive stores data in base files that cannot be updated by HDFS. Instead, Hive creates a set of delta files for each transaction that alters a table or partition and stores them in a separate delta directory. Occasionally, Hive compacts or merges the base and delta files. Hive performs all compaction in the background without affecting concurrent reads and writes of Hive clients.
